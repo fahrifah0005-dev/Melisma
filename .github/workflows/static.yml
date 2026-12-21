@@ -2,7 +2,7 @@ name: Deploy Vite ke GitHub Pages
 
 on:
   push:
-    branches: ["main", "update"] # Akan otomatis jalan saat push ke branch main atau update
+    branches: ["main", "update"]
   workflow_dispatch:
 
 permissions:
@@ -24,14 +24,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: 22
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
       - name: Build proyek Vite
-        run: npm run build
+        run: npx vite build
 
       - name: Upload artefak ke GitHub Pages
         uses: actions/upload-pages-artifact@v3
