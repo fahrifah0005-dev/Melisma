@@ -9,10 +9,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
+  base: "/Melisma/",
   plugins: [react(), tailwindcss(), viteSingleFile()],
   build: {
-    outDir: "docs",
+    outDir: "dist",
     emptyOutDir: true,
+    assetsInlineLimit: 100000000,
   },
   resolve: {
     alias: {
